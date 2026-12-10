@@ -5,62 +5,21 @@
 @layer base {
   html {
     @apply scroll-smooth;
+    scroll-padding-top: 5.5rem;
     color-scheme: light dark;
   }
 
   body {
-    @apply bg-surface text-text-default font-sans antialiased min-h-screen flex flex-col overflow-x-hidden;
+    @apply bg-surface text-text-default font-sans antialiased min-h-screen flex flex-col overflow-x-hidden transition-colors duration-300;
   }
 
   ::selection {
-    @apply bg-text-default text-surface;
-  }
-}
-
-@layer utilities {
-  .inverted-section {
-    @apply bg-surface-dark text-text-dark border-border-dark;
-  }
-  
-  .inverted-section .border-border-default {
-    @apply border-border-dark;
-  }
-  
-  .inverted-section .text-text-default {
-    @apply text-text-dark;
-  }
-  
-  .inverted-section .text-text-muted {
-    @apply text-text-muted-dark;
+    @apply bg-cyan-500 text-zinc-950;
   }
 
-  .inverted-section .bg-surface {
-    @apply bg-surface-dark;
-  }
-
-  .inverted-section .bg-muted {
-    @apply bg-muted-dark;
-  }
-}
-
-@layer components {
-  .btn-flat {
-    @apply inline-flex items-center justify-center rounded-field font-semibold cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-default focus-visible:ring-offset-2 focus-visible:ring-offset-surface h-12 px-6 text-sm gap-snug border border-text-default;
-  }
-  .btn-flat-primary {
-    @apply bg-text-default text-surface hover:bg-transparent hover:text-text-default;
-  }
-  .btn-flat-secondary {
-    @apply bg-transparent text-text-default hover:bg-text-default hover:text-surface;
-  }
-  
-  .inverted-section .btn-flat {
-    @apply border-text-dark;
-  }
-  .inverted-section .btn-flat-primary {
-    @apply bg-text-dark text-surface-dark hover:bg-transparent hover:text-text-dark;
-  }
-  .inverted-section .btn-flat-secondary {
-    @apply bg-transparent text-text-dark hover:bg-text-dark hover:text-surface-dark;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

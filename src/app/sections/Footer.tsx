@@ -1,23 +1,18 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ANIMATION_CONFIG } from "@/app/constants";
+import { SITE_CONFIG } from "@/app/constants";
 
 export default function FooterSection() {
   return (
-    <motion.footer
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: ANIMATION_CONFIG.pageTransition.duration }}
-      viewport={{ once: true }}
-      className="border-t border-border-strong px-roomy py-cozy flex items-center justify-between mt-page"
-    >
-      <p className="text-sm text-text-muted">
-        Thank you for exploring my portfolio. Let&apos;s create something amazing together.
-      </p>
-      <p className="text-[10px] uppercase tracking-wider text-text-faint">
-        © {new Date().getFullYear()} Fathima Shaba
-      </p>
-    </motion.footer>
+    <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-transparent py-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {SITE_CONFIG.name} — {SITE_CONFIG.title}
+        </p>
+        <p className="text-xs uppercase tracking-wider text-zinc-500">
+          © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
+        </p>
+      </div>
+    </footer>
   );
 }

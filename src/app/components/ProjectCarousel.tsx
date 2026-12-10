@@ -4,15 +4,9 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import type { ProjectData } from "@/app/types";
 
-export type ProjectData = {
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  github?: string;
-  live?: string;
-};
+export type { ProjectData };
 
 interface ProjectCarouselProps {
   projects: ProjectData[];
@@ -28,6 +22,9 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
   const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
+  const pointerStartX = useRef<number | null>(null);
+  const pointerStartY = useRef<number | null>(null);
+  const didDragRef = useRef(false);
 
   const count = projects?.length || 0;
 
@@ -133,6 +130,33 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
     touchStartY.current = null;
   };
 
+  // Mouse pointer drag handlers (ignore clicks on links/buttons)
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("a, button")) return;
+    pointerStartX.current = e.clientX;
+    pointerStartY.current = e.clientY;
+    didDragRef.current = false;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || pointerStartX.current === null || pointerStartY.current === null) {
+      return;
+    }
+    const deltaX = e.clientX - pointerStartX.current;
+    const deltaY = e.clientY - pointerStartY.current;
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
+      didDragRef.current = true;
+      paginate(deltaX < 0 ? 1 : -1);
+      setTimeout(() => {
+        didDragRef.current = false;
+      }, 100);
+    }
+    pointerStartX.current = null;
+    pointerStartY.current = null;
+  };
+
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") {
@@ -205,7 +229,13 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        pointerStartX.current = null;
+        pointerStartY.current = null;
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -230,7 +260,7 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
         )}
 
         {/* Center Card Anchor Container */}
-        <div className="relative w-[300px] xs:w-[330px] sm:w-[370px] md:w-[410px] h-[460px] sm:h-[490px] md:h-[530px] flex items-center justify-center">
+        <div className="relative w-[260px] min-[360px]:w-[290px] min-[414px]:w-[320px] sm:w-[370px] md:w-[410px] h-[450px] sm:h-[490px] md:h-[530px] flex items-center justify-center">
           {visibleOffsets.map((offset) => {
             const virtualIndex = currentIndex + offset;
             const projectIndex = ((virtualIndex % count) + count) % count;
@@ -242,9 +272,9 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
             return (
               <motion.div
                 key={virtualIndex}
-                className={`absolute inset-0 w-full h-full bg-zinc-950 rounded-[2rem] border border-white/10 shadow-2xl flex flex-col overflow-hidden select-none ${
+                className={`group absolute inset-0 w-full h-full bg-zinc-950 rounded-[2rem] border border-white/10 shadow-2xl flex flex-col overflow-hidden select-none transition-colors duration-300 ${
                   isCenter
-                    ? "pointer-events-auto"
+                    ? "cursor-grab active:cursor-grabbing pointer-events-auto hover:border-cyan-500/40"
                     : isVisible
                     ? "cursor-pointer pointer-events-auto hover:border-cyan-500/40"
                     : "pointer-events-none"
@@ -256,10 +286,11 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
                 initial={false}
                 animate={cardStyle}
                 transition={{
-                  duration: 0.55,
+                  duration: 0.5,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onClick={() => {
+                  if (didDragRef.current) return;
                   if (offset === -1) paginate(-1);
                   else if (offset === 1) paginate(1);
                 }}
@@ -273,8 +304,9 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
                     src={project.image}
                     alt={project.title}
                     fill
+                    quality={95}
                     sizes="(max-width: 640px) 300px, (max-width: 768px) 370px, 410px"
-                    className="object-cover object-top opacity-90 transition-transform duration-700 hover:scale-105 pointer-events-none"
+                    className="object-cover object-top opacity-95 transition-transform duration-500 ease-out group-hover:scale-105 pointer-events-none"
                     priority={isCenter}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent pointer-events-none" />
@@ -283,6 +315,22 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
                 {/* Card Content */}
                 <div className="relative z-10 p-5 sm:p-6 md:p-7 flex flex-col flex-1 justify-between overflow-hidden">
                   <div className="flex flex-col">
+                    {/* Category & Status Row */}
+                    {(project.category || project.status) && (
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        {project.category && (
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                            {project.category}
+                          </span>
+                        )}
+                        {project.status === "Completed" && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[9px] font-bold uppercase tracking-wider">
+                            Completed
+                          </span>
+                        )}
+                      </div>
+                    )}
+
                     {/* Technology Tags */}
                     <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3">
                       {project.tags.map((tag) => (

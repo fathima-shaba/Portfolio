@@ -1,53 +1,32 @@
 "use client";
 
+import { motion } from "framer-motion";
 import ProjectCarousel from "@/app/components/ProjectCarousel";
+import SectionHeading from "@/app/components/SectionHeading";
+import { FEATURED_PROJECTS } from "@/app/constants";
 
 export default function ExperienceSection() {
-  const projects = [
-    {
-      title: "Multi-Vendor E-Commerce Website",
-      description: "A comprehensive multi-vendor platform providing a seamless online shopping experience. Features include complete product listings, shopping cart, user authentication, and product management all within a highly responsive UI.",
-      image: "/images/projects/ecommerce-showcase.png",
-      tags: ["React", "Node.js", "Tailwind CSS"],
-      github: "https://github.com/fathima-shaba",
-      live: "#"
-    },
-    {
-      title: "Retreat Hostel Website",
-      description: "A welcoming, premium website developed for Retreat hostel. Showcases the hostel's modern design, responsive accommodation layouts, and essential information in an elegant, hospitality-focused interface.",
-      image: "/images/projects/retreat-hostel-showcase.png",
-      tags: ["HTML", "CSS", "JavaScript", "React"],
-      github: "https://github.com/fathima-shaba",
-      live: "#"
-    },
-    {
-      title: "TRP Dress Brand Website",
-      description: "A sophisticated fashion e-commerce storefront for TRP. Features a clean, brand-focused identity with stylish product presentations, responsive grids, and a premium editorial shopping aesthetic.",
-      image: "/images/projects/trp-fashion-showcase.png",
-      tags: ["React", "Tailwind CSS", "JavaScript"],
-      github: "https://github.com/fathima-shaba",
-      live: "#"
-    }
-  ];
-
   return (
-    <section className="bg-transparent py-24 border-y border-zinc-200 dark:border-zinc-800 relative overflow-hidden" id="projects">
-      <div id="experience" className="absolute -top-24 pointer-events-none" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        {/* Title */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white uppercase tracking-tight">Featured <br/>Projects</h2>
-            <div className="w-12 h-1 bg-cyan-500 mt-6"></div>
-          </div>
-        </div>
+    <section
+      className="bg-transparent py-16 sm:py-20 md:py-24 border-t border-zinc-200 dark:border-zinc-800/80 relative overflow-hidden"
+      id="projects"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+      >
+        <SectionHeading
+          eyebrow="Portfolio Highlights"
+          title="Featured Completed Projects"
+        />
 
-        <div className="w-full mt-12 mb-8">
-          <ProjectCarousel projects={projects} />
+        <div className="w-full mt-8 mb-4">
+          <ProjectCarousel projects={FEATURED_PROJECTS} />
         </div>
-
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -1,37 +1,47 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { FaGraduationCap } from "react-icons/fa";
+import SectionHeading from "@/app/components/SectionHeading";
 
 export default function EducationSection() {
   return (
-    <section className="bg-transparent py-24 border-y border-zinc-200 dark:border-zinc-800" id="education">
+    <section
+      className="bg-transparent py-16 sm:py-20 md:py-24 border-t border-zinc-200 dark:border-zinc-800/80"
+      id="education"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading eyebrow="Academic Background" title="Education" />
 
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white uppercase tracking-tight">Education</h2>
-          <div className="w-12 h-1 bg-cyan-500 mx-auto mt-6"></div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          viewport={{ once: true }}
+          className="max-w-3xl bg-zinc-50 dark:bg-zinc-900/80 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+        >
+          <div className="flex items-start gap-4 min-w-0">
+            <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400 flex-shrink-0 mt-0.5">
+              <FaGraduationCap className="w-5 h-5" aria-hidden="true" />
+            </div>
 
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.02, boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)" }}
-            transition={{ duration: 0.3 }}
-            viewport={{ once: true }}
-            className="bg-zinc-50 dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-xl p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 cursor-pointer"
-          >
-            <div>
-              <p className="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-2">2024 - 2028</p>
-              <h3 className="text-2xl font-black text-zinc-900 dark:text-white uppercase tracking-wide mb-2">B.Sc. Computer Science</h3>
-              <p className="text-lg text-zinc-700 dark:text-zinc-300 font-medium mb-2">Calicut University</p>
-              <p className="text-zinc-600 dark:text-zinc-400">
-                Focused on software engineering, databases, data structures, and modern web development technologies.
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest mb-1">
+                2024 – 2028
+              </p>
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white leading-snug mb-1">
+                Bachelor of Science in Computer Science
+              </h3>
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-medium">
+                University of Calicut
               </p>
             </div>
-          </motion.div>
-        </div>
+          </div>
 
+          <span className="self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20 whitespace-nowrap flex-shrink-0">
+            Currently Pursuing
+          </span>
+        </motion.div>
       </div>
     </section>
   );
